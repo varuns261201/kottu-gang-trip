@@ -1,0 +1,639 @@
+{
+ "days": [
+  {
+   "date": "MON 28 DEC",
+   "short": "Arrival",
+   "title": "Airport to Sigiriya",
+   "route": "CMB → Sigiriya",
+   "stay": "Nethmi Homestay · Night 1",
+   "note": "A late arrival means a short night. Tell your hotel you may arrive after midnight, and stop if the driver is tired.",
+   "events": [
+    [
+     "~6:00 pm",
+     "Land in Colombo",
+     "Your updated arrival time. The PDF lists 5:15 pm for UL 128; check your airline booking."
+    ],
+    [
+     "After landing",
+     "Airport essentials",
+     "Immigration, bags, local cash or SIM, then collect the rental car. Confirm vehicle condition and space for five plus luggage.",
+     "Bandaranaike International Airport"
+    ],
+    [
+     "~7:30–8:30 pm",
+     "Drive toward Sigiriya",
+     "Plan approximately 4–5 hours on the road plus breaks. Dinner can be a stop en route; timing depends on the car handover and traffic.",
+     "Sigiriya"
+    ],
+    [
+     "~11:30 pm–1:30 am",
+     "Check in at Nethmi Homestay",
+     "Your Sigiriya stay: 78/1 T B Thennakoon Mawatha, Sigiriya Rock Front, Sigiriya 21121. Arrange late check-in and a meal in advance. Arrival can be later if there are delays.",
+     "Nethmi Homestay, 78/1 T B Thennakoon Mawatha, Sigiriya"
+    ]
+   ]
+  },
+  {
+   "date": "TUE 29 DEC",
+   "short": "Ancient rocks",
+   "title": "Sigiriya to Kandy",
+   "route": "Pidurangala → Dambulla → Kandy",
+   "stay": "Kandy · Night 2",
+   "note": "Sunrise means a very early start after a short night; choose your departure time based on how rested everyone feels.",
+   "events": [
+    [
+     "6:30–7:00 am",
+     "Leave for Pidurangala",
+     "For sunrise, the PDF suggests leaving at 5:15 am; choose based on your sleep and weather.",
+     "Pidurangala Rock"
+    ],
+    [
+     "Morning",
+     "Climb Pidurangala",
+     "Allow about 2–2.5 hours in total. The final section has a boulder scramble. Wear grip shoes; cover shoulders and knees at the temple. PDF estimate: LKR 1,500 per person.",
+     "Pidurangala Rock"
+    ],
+    [
+     "After the climb",
+     "Breakfast and check-out",
+     "Return to the hotel, freshen up and load the car."
+    ],
+    [
+     "Late morning / early afternoon",
+     "Dambulla Cave Temple",
+     "Allow about 35 minutes from Sigiriya and roughly 1.5 hours at the caves. Cover shoulders and knees; remove shoes. Socks can help on hot stone. PDF estimate: LKR 2,000 per person.",
+     "Dambulla Royal Cave Temple"
+    ],
+    [
+     "Afternoon",
+     "Drive to Kandy",
+     "Allow around 2–3 hours from Dambulla plus traffic and breaks, via the Matale area.",
+     "Kandy"
+    ],
+    [
+     "Evening",
+     "Temple of the Sacred Tooth Relic",
+     "Visit after arriving in Kandy, before dinner and sleep. Cover shoulders and knees and remove shoes. Confirm evening admission and allow 1–1.5 hours; PDF estimate: LKR 2,000 per person.",
+     "Temple of the Sacred Tooth Relic"
+    ],
+    [
+     "After the temple",
+     "Dinner and rest",
+     "Check in, eat dinner and rest in Kandy."
+    ]
+   ]
+  },
+  {
+   "date": "WED 30 DEC",
+   "short": "Tea country",
+   "title": "Kandy to Ella",
+   "route": "Kandy → Ambuluwawa → Ramboda → Nuwara Eliya → Ella",
+   "stay": "Ella · Night 3",
+   "note": "Your requested schedule leaves Kandy at 7:15 am. It does not include a separate city-centre visit; fit breakfast or a short walk in before departure if desired. Drive times and arrival are estimates; allow for traffic, tower queues, road conditions and weather.",
+   "events": [
+    [
+     "Before 7:15 am",
+     "Breakfast and check out",
+     "Have breakfast, pack the car and, if time allows, take a short look around Kandy city centre."
+    ],
+    [
+     "7:15–8:30 am",
+     "Drive to Ambuluwawa",
+     "Leave Kandy for Ambuluwawa via Gampola: approximately 30 km and 1–1.25 hours. The final road is steep and narrow.",
+     "Ambuluwawa Tower"
+    ],
+    [
+     "8:30–10:00 am",
+     "Ambuluwawa Tower and Biodiversity Complex",
+     "Enjoy the hilltop views. The tower has a narrow spiral ramp; check conditions, opening hours and current fees. Your estimate: LKR 500–1,000 per person.",
+     "Ambuluwawa Tower"
+    ],
+    [
+     "10:00–11:30 am",
+     "Drive toward Nuwara Eliya",
+     "Travel through the hill country toward Ramboda. Allow extra time for winding roads and traffic.",
+     "Ramboda Falls"
+    ],
+    [
+     "~11:30 am",
+     "Ramboda Falls · optional",
+     "A short roadside photo stop of about 15 minutes, if conditions and timing allow.",
+     "Ramboda Falls",
+     "optional"
+    ],
+    [
+     "12:00–12:45 pm",
+     "Labookellie Tea Factory",
+     "Allow 30–45 minutes for a tea stop or tour; check hours, availability and tasting costs.",
+     "Mackwoods Labookellie Tea Centre"
+    ],
+    [
+     "1:00–2:00 pm",
+     "Lunch in Nuwara Eliya",
+     "Stop for lunch in town before continuing to Ella.",
+     "Nuwara Eliya"
+    ],
+    [
+     "2:15 pm",
+     "Leave for Ella",
+     "Allow approximately 2.5–3 hours via Welimada for the winding drive, plus any stops or traffic.",
+     "Ella"
+    ],
+    [
+     "~5:00–5:30 pm",
+     "Arrive in Ella",
+     "Check in for two nights. Arrival depends on the day’s traffic, weather and stops.",
+     "Ella"
+    ]
+   ]
+  },
+  {
+   "date": "THU 31 DEC",
+   "short": "Ella & NYE",
+   "title": "A day in Ella",
+   "route": "Nine Arches → Ravana Falls → Little Adam’s Peak",
+   "stay": "Ella · Night 4",
+   "note": "Your expected Nine Arches train window is 9:15–9:45 am. Train times and delays can change: confirm with your hotel or the railway locally, and keep clear of the tracks. Book your New Year’s Eve table in advance.",
+   "events": [
+    [
+     "7:15–7:45 am",
+     "Breakfast and prepare",
+     "Have breakfast, pack water, comfortable shoes and a torch for the evening hike. Download an offline map."
+    ],
+    [
+     "7:45–8:30 am",
+     "Travel to Nine Arches Bridge",
+     "Walk from Ella or take the car or a tuk-tuk to a nearby access point. Allow extra time for parking and the walk down.",
+     "Nine Arches Bridge"
+    ],
+    [
+     "8:30–9:15 am",
+     "Choose a viewpoint",
+     "Arrive early, find a safe spot and enjoy the bridge and surrounding tea fields before the expected train.",
+     "Nine Arches Bridge"
+    ],
+    [
+     "9:15–9:45 am",
+     "Expected train crossing",
+     "Your stated train window. Timetables may change or trains may be delayed; confirm locally and do not stand on the tracks.",
+     "Nine Arches Bridge"
+    ],
+    [
+     "9:45–10:15 am",
+     "Photos and return to transport",
+     "Allow time to walk back and collect the car, or arrange a tuk-tuk."
+    ],
+    [
+     "10:15–11:00 am",
+     "Ravana Falls",
+     "Drive toward Wellawaya and stop at the roadside viewpoint. Avoid wet or slippery rocks.",
+     "Ravana Falls"
+    ],
+    [
+     "11:15 am–1:00 pm",
+     "Brunch or lunch in Ella",
+     "Return to town for a relaxed meal.",
+     "Ella"
+    ],
+    [
+     "1:00–3:30 pm",
+     "Rest and free time",
+     "Return to your hotel, visit a café or explore Ella town."
+    ],
+    [
+     "3:45–6:15 pm",
+     "Little Adam’s Peak",
+     "Allow 1.5–2 hours for the walk and views, with extra time for sunset. Carry a torch for the descent.",
+     "Little Adams Peak"
+    ],
+    [
+     "6:15–7:00 pm",
+     "Freshen up",
+     "Return to the hotel and get ready for the evening."
+    ],
+    [
+     "From 7:00 pm",
+     "New Year’s Eve in Ella",
+     "Enjoy a booked restaurant, bar or hotel event around Main Street; confirm cover charges and transport.",
+     "Ella Main Street"
+    ]
+   ]
+  },
+  {
+   "date": "FRI 01 JAN",
+   "short": "Surf & party",
+   "title": "Ella to Hiriketiya",
+   "route": "Ella → Hiriketiya → Secret Jungle Party",
+   "stay": "Hiriketiya · Night 5",
+   "note": "A long travel day after New Year’s Eve. Surf time depends on the drive, hotel check-in and sea conditions. The Friday party is usually listed from 7 pm; the 1 January event, location, tickets and closing time must be confirmed.",
+   "events": [
+    [
+     "9:30 am",
+     "Leave Ella",
+     "Drive directly to Hiriketiya, allowing roughly 4–5 hours or more with breaks and traffic.",
+     "Hiriketiya Beach"
+    ],
+    [
+     "~2:00–2:30 pm",
+     "Check in at Hiriketiya",
+     "Drop bags, freshen up and have lunch. Actual arrival depends on driving conditions and stops.",
+     "Hiriketiya Beach"
+    ],
+    [
+     "~3:00–4:15 pm",
+     "Surf at Hiriketiya Beach",
+     "Book a surf lesson or hire boards for the group. Allow for a shorter session if you arrive late; check conditions.",
+     "Hiriketiya Beach"
+    ],
+    [
+     "~4:15–5:30 pm",
+     "Blue Beach Island, Nilwella",
+     "Take a short drive to the island and sandbar. Check tide, waves and local access before crossing; enjoy the view from shore if conditions are unsuitable. Timing depends on your arrival and the tide.",
+     "Blue Beach Island Nilwella"
+    ],
+    [
+     "5:30–7:00 pm",
+     "Freshen up and dinner",
+     "Return to the hotel and eat before the party."
+    ],
+    [
+     "From 7:00 pm · confirm event",
+     "Secret Jungle Party",
+     "The event is generally listed on Fridays near Hiriketiya Road. Confirm the 1 January date, tickets and location with the organiser; arrange a sober driver or transport.",
+     "HNB ATM Hiriketiya Road"
+    ]
+   ]
+  },
+  {
+   "date": "SAT 02 JAN",
+   "short": "Coast & chill",
+   "title": "Mirissa to Ahangama",
+   "route": "Hiriketiya → Parrot Rock → Weligama → Ahangama",
+   "stay": "Ahangama · Night 6",
+   "note": "Leave Hiriketiya at 10 am. The exact beach called Secret Spot / Secret Beach can vary by listing, so confirm the pin with your hotel. Check your Ahangama property’s check-in time.",
+   "events": [
+    [
+     "Before 10:00 am",
+     "Breakfast and check out",
+     "Pack the car and leave Hiriketiya by 10 am."
+    ],
+    [
+     "10:00–11:15 am",
+     "Drive to Mirissa",
+     "Allow about 1–1.25 hours or more depending on traffic.",
+     "Parrot Rock Mirissa"
+    ],
+    [
+     "11:15 am–12:15 pm",
+     "Parrot Rock and Mirissa Beach",
+     "Enjoy the viewpoint and a beach break. Access and swimming depend on tide and sea conditions.",
+     "Parrot Rock Mirissa"
+    ],
+    [
+     "12:15–1:00 pm",
+     "Drive to Weligama",
+     "Continue west along the coast.",
+     "Weligama Beach"
+    ],
+    [
+     "1:00–2:30 pm",
+     "Weligama Bay & Taprobane viewpoint",
+     "Have lunch and view Taprobane Island from the shore. Island access requires separate arrangements.",
+     "Taprobane Island Weligama"
+    ],
+    [
+     "2:30–3:15 pm",
+     "Drive to Ahangama and check in",
+     "Settle into your Ahangama accommodation; confirm your actual check-in time.",
+     "Ahangama"
+    ],
+    [
+     "3:15 pm onward",
+     "Secret Beach and Ahangama",
+     "Find the intended Secret Spot beach using a verified local pin, then relax by the coast and enjoy the rest of the day.",
+     "Secret Beach Ahangama"
+    ],
+    [
+     "Evening",
+     "Dinner in Ahangama",
+     "Choose a coastal restaurant or café and enjoy a relaxed night.",
+     "Ahangama"
+    ]
+   ]
+  },
+  {
+   "date": "SUN 03 JAN",
+   "short": "Dive & Galle",
+   "title": "Unawatuna to Galle",
+   "route": "Ahangama → Unawatuna → Galle",
+   "stay": "Galle · Night 7",
+   "note": "Reserve diving ahead and ask the operator whether scuba and snorkelling can both fit before 12–1 pm. Galle Fort streets and ramparts are generally accessible throughout the day and night; museums and individual businesses have separate hours. Confirm your accommodation has a private pool and allows your gathering.",
+   "events": [
+    [
+     "6:30–7:30 am",
+     "Wake up, check out and drive",
+     "Have an early breakfast and drive from Ahangama to Unawatuna; confirm the dive centre’s required arrival time.",
+     "Unawatuna Beach"
+    ],
+    [
+     "~8:00 am–12:30 pm",
+     "Scuba diving and snorkelling",
+     "Arrange an operator-led session suited to each person’s experience. Ask the dive centre about the itinerary, medical requirements, equipment, timings and weather.",
+     "Unawatuna Beach"
+    ],
+    [
+     "12:30–1:30 pm",
+     "Lunch and drive to Galle",
+     "Finish water activities, have lunch and continue to your accommodation.",
+     "Galle"
+    ],
+    [
+     "~1:30–2:30 pm",
+     "Check in and rest",
+     "Check-in time depends on the property; arrange early check-in or bag storage if needed.",
+     "Galle"
+    ],
+    [
+     "2:30–4:00 pm",
+     "Galle market and town",
+     "Explore the market and local shops; Sunday opening and individual stall hours should be checked locally.",
+     "Galle Market"
+    ],
+    [
+     "4:00–6:15 pm",
+     "Galle Fort and sunset",
+     "Walk the fort streets and ramparts, lighthouse and Flag Rock. The public fort and ramparts are generally accessible at all hours; individual attractions close separately.",
+     "Galle Dutch Fort"
+    ],
+    [
+     "Evening",
+     "Private pool party",
+     "Return to your accommodation for your private pool party. Confirm private-pool access, house rules, guest limits and any quiet hours with the host."
+    ]
+   ]
+  },
+  {
+   "date": "MON 04 JAN",
+   "short": "Colombo",
+   "title": "Galle to Colombo",
+   "route": "Galle → Hikkaduwa or expressway → Colombo",
+   "stay": "Colombo · Night 8",
+   "note": "Choose one morning route. The early flight tomorrow makes a relaxed evening and early night especially valuable.",
+   "events": [
+    [
+     "6:30–9:00 am",
+     "Option 1 · Hikkaduwa",
+     "Leave Galle early for Hikkaduwa. Consider snorkelling if conditions are suitable; observe turtles without touching, chasing or feeding them. Then drive to Colombo; PDF arrival estimate around noon.",
+     "Hikkaduwa Beach",
+     "optional"
+    ],
+    [
+     "8:00–10:00 am",
+     "Option 2 · Straight to Colombo",
+     "Take the Southern Expressway, drop bags and start sightseeing. Allow for traffic.",
+     "Colombo",
+     "optional"
+    ],
+    [
+     "1:30–3:00 pm",
+     "Gangaramaya & Seema Malaka",
+     "Visit the temple and lakeside meditation hall. Dress respectfully and confirm current fees.",
+     "Gangaramaya Temple"
+    ],
+    [
+     "3:00–4:00 pm",
+     "Pettah Market",
+     "Explore the busy bazaar streets; adjust timing for traffic and opening hours.",
+     "Pettah Market Colombo"
+    ],
+    [
+     "4:00–5:00 pm",
+     "Independence Square or Dutch Hospital",
+     "Choose a stop based on location and energy.",
+     "Independence Memorial Hall Colombo"
+    ],
+    [
+     "5:00–6:30 pm",
+     "Galle Face Green",
+     "Enjoy the sea breeze and street food, then have dinner.",
+     "Galle Face Green"
+    ],
+    [
+     "Evening",
+     "Prepare for departure",
+     "Confirm the rental return and airport transfer arrangement; pack and aim for an early night."
+    ]
+   ]
+  },
+  {
+   "date": "TUE 05 JAN",
+   "short": "Homeward",
+   "title": "Colombo to Chennai",
+   "route": "Colombo → Bandaranaike Airport",
+   "stay": "Departure day",
+   "note": "The PDF assumes a pre-booked taxi. Since you have a rental car, confirm whether to return it the previous evening or at the airport, and how the group will reach the terminal.",
+   "events": [
+    [
+     "3:15–3:30 am",
+     "Leave Colombo",
+     "The PDF allows about 45–60 minutes to the airport. Add time if required for rental return and handover.",
+     "Bandaranaike International Airport"
+    ],
+    [
+     "~4:30 am",
+     "Arrive at CMB",
+     "Allow for rental return, check-in, security and immigration; verify the airline’s recommended arrival and bag-drop deadlines.",
+     "Bandaranaike International Airport"
+    ],
+    [
+     "7:25 am",
+     "Flight UL 121 departs",
+     "The PDF lists arrival in Chennai at 8:45 am. Verify the latest schedule with the airline.",
+     "Bandaranaike International Airport"
+    ]
+   ]
+  }
+ ],
+ "places": [
+  [
+   "Pidurangala Rock",
+   "Sigiriya",
+   "Hike",
+   "Sunrise views and a rocky final scramble."
+  ],
+  [
+   "Dambulla Royal Cave Temple",
+   "Dambulla",
+   "Culture",
+   "Cave shrines on the route to Kandy."
+  ],
+  [
+   "Temple of the Sacred Tooth Relic",
+   "Kandy",
+   "Culture",
+   "Sacred temple near Kandy Lake."
+  ],
+  [
+   "Ambuluwawa Tower",
+   "Gampola",
+   "Viewpoint",
+   "Optional hilltop tower with narrow stairs."
+  ],
+  [
+   "Ramboda Falls",
+   "Tea country",
+   "Nature",
+   "A roadside waterfall stop in the hills."
+  ],
+  [
+   "Mackwoods Labookellie Tea Centre",
+   "Tea country",
+   "Nature",
+   "Tea estate, tasting and possible factory tour."
+  ],
+  [
+   "Nuwara Eliya",
+   "Hill country",
+   "Town",
+   "Lunch stop among the tea hills."
+  ],
+  [
+   "Nine Arches Bridge",
+   "Ella",
+   "Viewpoint",
+   "Historic railway bridge surrounded by greenery."
+  ],
+  [
+   "Ravana Falls",
+   "Ella",
+   "Nature",
+   "Waterfall by the Ella–Wellawaya road."
+  ],
+  [
+   "Little Adams Peak",
+   "Ella",
+   "Hike",
+   "Gentle hillside hike for sweeping views."
+  ],
+  [
+   "Mulkirigala Raja Maha Viharaya",
+   "Near Tangalle",
+   "Culture",
+   "Optional rock temple detour."
+  ],
+  [
+   "Goyambokka Beach",
+   "Tangalle",
+   "Beach",
+   "A quieter beach option near the coast."
+  ],
+  [
+   "Mawella Beach",
+   "Tangalle",
+   "Beach",
+   "Long sandy bay and optional stop."
+  ],
+  [
+   "Hiriketiya Beach",
+   "Hiriketiya",
+   "Beach",
+   "Horseshoe bay, cafés and surfing."
+  ],
+  [
+   "Blue Beach Island Nilwella",
+   "Near Hiriketiya",
+   "Beach",
+   "An island and sandbar at Nilwella; access depends on tides and sea conditions."
+  ],
+  [
+   "Hummanaya Blowhole",
+   "Dikwella",
+   "Nature",
+   "Coastal blowhole near Dikwella."
+  ],
+  [
+   "Wewurukannala Vihara",
+   "Dikwella",
+   "Culture",
+   "Buddhist temple and giant Buddha statue."
+  ],
+  [
+   "Coconut Tree Hill Mirissa",
+   "Mirissa",
+   "Viewpoint",
+   "Palm-framed coastal viewpoint."
+  ],
+  [
+   "Parrot Rock Mirissa",
+   "Mirissa",
+   "Beach",
+   "Small rocky viewpoint off Mirissa beach."
+  ],
+  [
+   "Weligama Beach",
+   "Weligama",
+   "Beach",
+   "Broad bay with a view toward Taprobane Island."
+  ],
+  [
+   "Kabalana Beach",
+   "Ahangama",
+   "Beach",
+   "Surf beach along the southern coast."
+  ],
+  [
+   "Jungle Beach Unawatuna",
+   "Unawatuna",
+   "Beach",
+   "Sheltered cove reached by a short walk."
+  ],
+  [
+   "Galle Dutch Fort",
+   "Galle",
+   "Culture",
+   "Historic streets, lighthouse and ramparts."
+  ],
+  [
+   "Hikkaduwa Beach",
+   "Hikkaduwa",
+   "Beach",
+   "Optional marine stop on the way to Colombo."
+  ],
+  [
+   "Gangaramaya Temple",
+   "Colombo",
+   "Culture",
+   "Temple near Beira Lake."
+  ],
+  [
+   "Seema Malaka",
+   "Colombo",
+   "Culture",
+   "Lakeside meditation hall."
+  ],
+  [
+   "Pettah Market Colombo",
+   "Colombo",
+   "Town",
+   "Bustling market streets."
+  ],
+  [
+   "Independence Memorial Hall Colombo",
+   "Colombo",
+   "Culture",
+   "Landmark and open square."
+  ],
+  [
+   "Galle Face Green",
+   "Colombo",
+   "Beach",
+   "Seafront promenade and street food."
+  ],
+  [
+   "Lotus Tower Colombo",
+   "Colombo",
+   "Viewpoint",
+   "Optional observation tower in the capital."
+  ]
+ ]
+}

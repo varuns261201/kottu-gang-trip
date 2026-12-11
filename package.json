@@ -1,0 +1,24 @@
+{
+  "name": "srilanka-trip-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared, live-editable Sri Lanka trip planner (itinerary, stays, food, expenses, to-dos)",
+  "scripts": {
+    "start": "wrangler d1 execute DB --local --file=worker/schema.sql && wrangler dev",
+    "deploy": "wrangler deploy",
+    "cf:export": "node worker/export-data.cjs",
+    "migrate:002": "wrangler d1 execute DB --remote --file=worker/migrations/002-update.sql",
+    "migrate:003": "wrangler d1 execute DB --remote --file=worker/migrations/003-tickets-essentials.sql",
+    "migrate:004": "wrangler d1 execute DB --remote --file=worker/migrations/004-ravana-category.sql",
+    "migrate:005": "wrangler d1 execute DB --remote --file=worker/migrations/005-things-to-do.sql",
+    "migrate:006": "wrangler d1 execute DB --remote --file=worker/migrations/006-remove-day-notes.sql",
+    "migrate:007": "wrangler d1 execute DB --remote --file=worker/migrations/007-itinerary-rework.sql"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  },
+  "type": "module"
+}

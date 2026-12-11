@@ -1,0 +1,22 @@
+name = "srilanka-trip"
+main = "worker/index.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "srilanka-trip-db"
+database_id = "8608824d-a049-4e36-9da2-d1aa3d673b4d"
+
+[vars]
+# Google sign-in Client ID (from console.cloud.google.com → Google Auth Platform → Clients). Not a secret.
+GOOGLE_CLIENT_ID = "1087188937539-ggtit3nhei0aqu2j0vbggdo7kg55j76s.apps.googleusercontent.com"
+# Who is who: email=Name, comma separated. Only these people can sign in.
+PEOPLE_EMAILS = "svarun26dec@gmail.com=Varun, gaeboy69.cum@gmail.com=Vaibhav, vibhu.vyas@gmail.com=Vibhu, zubairmaniyar2001@gmail.com=Zubair, gagan200254@gmail.com=Gagan"
+# Admins can edit/delete anyone's entries (but never see others' private lists).
+ADMINS = "Varun"
+# SESSION_SECRET is stored encrypted in Cloudflare (npx wrangler secret put SESSION_SECRET), never in this file.
