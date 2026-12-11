@@ -24,43 +24,6 @@ async function whoIs(req, env) {
   return { email: s?.email || '', name: name || '', user: name || '', ok: !!name };
 }
 
-// ---------- activity log (admin view) ----------
-let activityReady = false;
-async function ensureActivity(env) {
-  if (activityReady) return;
-  await env.DB.prepare('CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, who TEXT NOT NULL, action TEXT NOT NULL, col TEXT, doc_id TEXT, label TEXT)').run();
-  activityReady = true;
-}
-const SECTION = { days: 'day', events: 'itinerary stop', stays: 'stay', places: 'place', food: 'restaurant', expenses: 'expense', payments: 'payment', todos: 'to-do',
-  essentials: 'essential', outfits: 'outfit', packing: 'packing item', files: 'ticket', spends: 'spend', cash: 'cash withdrawal' };
-function labelOf(col, d) {
-  if (!d) return '';
-  if (PRIVATE.has(col) || (col === 'files' && d.visibility === 'private')) return 'private item';
-  let name = col === 'payments' ? `${d.from} → ${d.to}` : (d.title || d.description || d.what || d.name || d.item || d.note || '');
-  if (['expenses', 'spends', 'cash', 'payments'].includes(col) && d.amount) name += ` · ${d.currency || ''} ${Number(d.amount).toLocaleString('en-IN')}`;
-  return String(name).slice(0, 140);
-}
-const logStmt = (env, who, action, col = '', id = '', label = '') =>
-  env.DB.prepare('INSERT INTO activity (at, who, action, col, doc_id, label) VALUES (?, ?, ?, ?, ?, ?)').bind(new Date().toISOString(), who, action, col, id, label);
-const TICKS = ['done', 'tried', 'visited', 'packed', 'packedBy'];
-function actionOf(col, old, next) {
-  if (!old) return 'added';
-  const changed = Object.keys(next).filter(k => !['updatedAt', 'updatedBy', 'rateINR', 'rateDate'].includes(k) && JSON.stringify(next[k] ?? '') !== JSON.stringify(old[k] ?? ''));
-  if (changed.length && changed.every(k => TICKS.includes(k))) {
-    if (col === 'todos') return next.done ? 'completed' : 'reopened';
-    return 'ticked';
-  }
-  return 'edited';
-}
-
-// ---------- who has signed in (admin view) ----------
-async function markSeen(env, name, isLogin) {
-  const now = new Date().toISOString(); const s = (await meta(env, 'seen:' + name)) || {};
-  if (!isLogin && s.lastSeen && Date.now() - Date.parse(s.lastSeen) < 10 * 60e3) return; // at most one write per 10 min
-  await env.DB.batch([setMeta(env, 'seen:' + name, { firstLogin: s.firstLogin || now, lastLogin: isLogin ? now : (s.lastLogin || s.firstLogin || now), lastSeen: now }),
-    logStmt(env, name, isLogin ? 'signed in' : 'opened the app')]);
-}
-
 // ---------- storage ----------
 async function meta(env, key) { const r = await env.DB.prepare('SELECT value FROM meta WHERE key = ?').bind(key).first(); return r ? JSON.parse(r.value) : null; }
 const setMeta = (env, key, value) => env.DB.prepare('INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').bind(key, JSON.stringify(value));
@@ -168,7 +131,7 @@ async function save(env, col, id, input, who, isNew) {
   }
   const final = { ...doc, id, createdBy: old ? creatorOf(old) : who.user, updatedBy: who.user, updatedAt: new Date().toISOString() };
   if (PRIVATE.has(col) || col === 'files') final.owner = old?.owner || who.user;
-  await env.DB.batch([putStmt(env, col, final), bump(env), logStmt(env, who.user, actionOf(col, old, final), col, id, labelOf(col, final))]);
+  await env.DB.batch([putStmt(env, col, final), bump(env)]);
   return json(final, isNew ? 201 : 200);
 }
 
@@ -209,7 +172,7 @@ async function upload(req, env, who) {
   if (Object.keys(errors).length) return fail(422, Object.values(errors)[0], errors);
   const id = crypto.randomUUID();
   const final = { ...doc, id, owner: who.user, createdBy: who.user, updatedBy: who.user, updatedAt: new Date().toISOString() };
-  await env.DB.batch([env.DB.prepare('INSERT INTO blobs (id, data) VALUES (?, ?)').bind(id, bytes), putStmt(env, 'files', final), bump(env), logStmt(env, who.user, 'uploaded', 'files', id, labelOf('files', final))]);
+  await env.DB.batch([env.DB.prepare('INSERT INTO blobs (id, data) VALUES (?, ?)').bind(id, bytes), putStmt(env, 'files', final), bump(env)]);
   return json(final, 201);
 }
 const meta_ = env => meta(env, 'settings');
@@ -253,7 +216,6 @@ async function readBody(req) {
 
 async function api(req, env, parts) {
   const m = req.method;
-  await ensureActivity(env);
   // ---- public auth endpoints ----
   if (m === 'GET' && parts[0] === 'config') return json({ auth: authOn(env), clientId: env.GOOGLE_CLIENT_ID || '' });
   if (m === 'POST' && parts[0] === 'login') {
@@ -262,8 +224,6 @@ async function api(req, env, parts) {
     try { g = await verifyGoogleToken(credential, env.GOOGLE_CLIENT_ID); } catch (e) { return fail(401, 'Sign-in failed: ' + e.message); }
     const name = emailMap(env)[g.email];
     if (!name) return fail(403, `${g.email} is not on the trip list. Ask Varun to add you.`);
-    await markSeen(env, name, true);
-    await env.DB.prepare('DELETE FROM activity WHERE id <= (SELECT max(id) - 3000 FROM activity)').run();
     return json({ email: g.email, name }, 200, { 'Set-Cookie': setCookie(await makeSession(g.email, env.SESSION_SECRET)) });
   }
   if (m === 'POST' && parts[0] === 'logout') return json({ ok: true }, 200, { 'Set-Cookie': clearCookie() });
@@ -277,22 +237,7 @@ async function api(req, env, parts) {
   if (m === 'GET' && parts[0] === 'files' && parts[2] === 'raw') return rawFile(env, who, parts[1]);
 
   if (m === 'GET' && parts[0] === 'version') return json({ version: (await meta(env, 'version')) || 0 });
-  if (m === 'GET' && parts[0] === 'state') { if (who.name) await markSeen(env, who.name, false); return json(await state(env, who)); }
-  if (m === 'GET' && parts[0] === 'activity' && parts[1] === 'log') {
-    if (!admins(env).includes(who.user)) return fail(403, 'Admins only');
-    const q = new URL(req.url).searchParams; const person = q.get('person') || ''; const limit = Math.min(300, Math.max(1, Number(q.get('limit')) || 150));
-    const sql = person ? 'SELECT at, who, action, col, label FROM activity WHERE who = ? ORDER BY id DESC LIMIT ?' : 'SELECT at, who, action, col, label FROM activity ORDER BY id DESC LIMIT ?';
-    const { results } = await (person ? env.DB.prepare(sql).bind(person, limit) : env.DB.prepare(sql).bind(limit)).all();
-    return json(results.map(r => ({ ...r, section: SECTION[r.col] || '' })));
-  }
-  if (m === 'GET' && parts[0] === 'activity') {
-    if (!admins(env).includes(who.user)) return fail(403, 'Admins only');
-    const people = (await meta(env, 'settings'))?.people || [];
-    const { results } = await env.DB.prepare(`SELECT json_extract(data,'$.updatedBy') AS who, count(*) AS n, max(json_extract(data,'$.updatedAt')) AS last FROM docs GROUP BY who`).all();
-    const invited = new Set(Object.values(emailMap(env)));
-    return json(await Promise.all(people.map(async p => { const s = (await meta(env, 'seen:' + p)) || {}; const e = results.find(r => r.who === p) || {};
-      return { name: p, invited: invited.has(p), firstLogin: s.firstLogin || null, lastLogin: s.lastLogin || null, lastSeen: [s.lastSeen, e.last].filter(Boolean).sort().pop() || null, edits: e.n || 0 }; })));
-  }
+  if (m === 'GET' && parts[0] === 'state') return json(await state(env, who));
   if (m === 'GET' && parts[0] === 'me') return json({ email: who.email, name: who.name || who.user });
   if (m === 'GET' && parts[0] === 'rates') {
     const date = new URL(req.url).searchParams.get('date') || '';
@@ -312,7 +257,7 @@ async function api(req, env, parts) {
     const rates = { ...cur.rates };
     for (const c of ['USD', 'LKR']) if (body.rates?.[c] != null) { const n = Number(body.rates[c]); if (!(n > 0 && n < 100000)) return fail(422, `Rate for ${c} must be a positive number`); rates[c] = n; }
     const settings = { ...cur, rates };
-    await env.DB.batch([setMeta(env, 'settings', settings), bump(env), logStmt(env, who.user, 'changed exchange rates')]);
+    await env.DB.batch([setMeta(env, 'settings', settings), bump(env)]);
     return json(settings);
   }
   const [col, id] = parts;
@@ -326,7 +271,7 @@ async function api(req, env, parts) {
   if (m === 'DELETE' && id) {
     const old = await getDoc(env, col, id); if (!old) return json({ ok: true });
     const denied = checkWrite(col, old, who, true, admins(env).includes(who.user)); if (denied) return fail(403, denied);
-    const stmts = [env.DB.prepare('DELETE FROM docs WHERE col = ? AND id = ?').bind(col, id), bump(env), logStmt(env, who.user, 'deleted', col, id, labelOf(col, old))];
+    const stmts = [env.DB.prepare('DELETE FROM docs WHERE col = ? AND id = ?').bind(col, id), bump(env)];
     if (col === 'files') stmts.push(env.DB.prepare('DELETE FROM blobs WHERE id = ?').bind(id));
     await env.DB.batch(stmts);
     return json({ ok: true });

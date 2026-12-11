@@ -577,15 +577,6 @@ const views = {
     </div>`;
   },
 
-  activity() {
-    if (!isAdmin()) { location.hash = '#home'; return ''; }
-    setTimeout(loadActivity);
-    return head(`${I.lock} Only you can see this`, 'Activity', '') + `
-      <div class="filters"><div class="segmented">${[['', 'Everyone'], ...people().map(p => [p, p])].map(([v, l]) => `<button class="${(UI.actPerson || '') === v ? 'on' : ''}" onclick="UI.actPerson='${esc(v)}';render()">${l}</button>`).join('')}</div></div>
-      <div class="card flush" id="act-list"><div class="empty">Loading…</div></div>
-      <small class="muted">Shows sign-ins, app opens (at most one every 10 min), and every add, edit, tick, upload and delete. Private outfits, packing and “only me” tickets show as “private item”, never their contents.</small>`;
-  },
-
   lists() {
     const t = UI.listTab;
     const tabs = subnav('listTab', [['todo', '✅', 'To-do'], ['tickets', '🎫', 'Tickets'], ['essentials', '🎒', 'Essentials', 'Carry'], ['packing', '🧳', 'Packing'], ['outfits', '👕', 'Outfits']], t);
@@ -973,23 +964,6 @@ Object.assign(window, {
   editOutfit: id => form('Edit outfit', 'outfits', F.outfit, find('outfits', id)),
 });
 
-// ---- admin activity log ----
-const ACT_ICON = { added: '➕', edited: '✏️', deleted: '🗑️', ticked: '✅', completed: '✅', reopened: '↩️', uploaded: '📎', 'signed in': '🔑', 'opened the app': '👀', 'changed exchange rates': '💱' };
-const whenStr = t => { const d = new Date(t); const today = new Date().toDateString() === d.toDateString();
-  return d.toLocaleString('en-GB', today ? { hour: 'numeric', minute: '2-digit' } : { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); };
-async function loadActivity() {
-  const box = $('#act-list'); if (!box) return;
-  try {
-    const rows = await call('GET', '/api/activity/log?limit=200' + (UI.actPerson ? '&person=' + encodeURIComponent(UI.actPerson) : ''));
-    let lastDay = '';
-    box.innerHTML = rows.map(r => { const day = new Date(r.at).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
-      const sep = day !== lastDay ? `<div class="act-day">${day}</div>` : ''; lastDay = day;
-      return `${sep}<div class="li">${people().includes(r.who) ? av(r.who) : '<span class="av any">?</span>'}<div class="main"><div class="t">${ACT_ICON[r.action] || '•'} <b>${esc(r.who)}</b> ${esc(r.action)}${r.section ? ' ' + esc(r.section) : ''}</div>
-        ${r.label ? `<div class="sub">${r.label === 'private item' ? `${I.lock} private item` : '“' + esc(r.label) + '”'}</div>` : ''}</div><small class="muted act-time">${whenStr(r.at)}</small></div>`; }).join('')
-      || '<div class="empty">No activity yet.</div>';
-  } catch (e) { box.innerHTML = `<div class="empty">Couldn’t load: ${esc(e.message)}</div>`; }
-}
-
 // ================= weather & sun (per day) =================
 const WX = { data: {}, at: 0 };
 try { const c = JSON.parse(ls.get('trip-weather') || 'null'); if (c?.data) { WX.data = c.data; WX.at = c.at || 0; } } catch {}
@@ -1173,17 +1147,11 @@ async function onGoogle({ credential }) {
 function accountSheet() {
   $('#modal-title').textContent = 'Signed in';
   $('#modal-body').innerHTML = `<div class="li" style="border:0">${av(ME, 'lg')}<div class="main"><div class="t">${esc(ME)} ${isAdmin() ? '<span class="tag primary">admin</span>' : ''}</div><div class="sub">${esc(AUTH.email)}</div></div></div>
-    <p class="muted small" style="margin-top:8px">${isAdmin() ? 'As admin you can edit or delete anyone’s entries (but not their private outfits or packing).' : 'You can edit or delete what you added. Ask Varun (admin) to fix anything else.'}</p>${isAdmin() ? '<div class="bd-sec">Who has signed in</div><div id="activity"><div class="empty">Loading…</div></div>' : ''}`;
+    <p class="muted small" style="margin-top:8px">${isAdmin() ? 'As admin you can edit or delete anyone’s entries (but not their private outfits or packing).' : 'You can edit or delete what you added. Ask Varun (admin) to fix anything else.'}</p>`;
   $('#modal-delete').hidden = false; $('#modal-delete').textContent = 'Sign out'; $('#modal-save').hidden = true;
   $('#modal-delete').onclick = async () => { await fetch('/api/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' } }); try { await caches.delete('trip-data-v1'); } catch {} window.google?.accounts.id.disableAutoSelect(); location.reload(); };
   $('#modal-cancel').onclick = () => $('#modal').close(); $('#modal-body').onclick = null; $('#modal-form').onsubmit = e => e.preventDefault();
   $('#modal').showModal();
-  if (isAdmin()) call('GET', '/api/activity').then(list => {
-    const ago = t => { if (!t) return ''; const m = Math.round((Date.now() - Date.parse(t)) / 6e4); return m < 2 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
-    $('#activity').innerHTML = list.map(p => `<div class="li tap" onclick="UI.actPerson='${esc(p.name)}';$('#modal').close();location.hash='#activity';render()">${av(p.name)}<div class="main"><div class="t">${esc(p.name)}</div><div class="sub">${!p.invited ? 'email not added yet' : p.lastSeen ? `last active ${ago(p.lastSeen)}${p.edits ? ` · ${p.edits} edit${p.edits === 1 ? '' : 's'}` : ''}` : 'not signed in yet'}</div></div>
-      <span class="${p.lastSeen ? 'mtag m-cash' : 'mtag'}">${p.lastSeen ? '✓ signed in' : '—'}</span></div>`).join('')
-      + `<button type="button" class="btn add-big" style="margin-top:12px" onclick="UI.actPerson='';$('#modal').close();location.hash='#activity';render()">📜 View full activity log</button>`;
-  }).catch(() => { $('#activity').innerHTML = '<div class="empty">Could not load</div>'; });
 }
 function pickMe() {
   if (AUTH.on) return accountSheet();
